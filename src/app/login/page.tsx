@@ -40,7 +40,7 @@ export default function LoginPage() {
 
   const handleUseDemo = () => {
     setEmail("demo@cashflow.local");
-    setPassword("Password123!");
+    setPassword("c@shFlowSystem2026");
   };
 
   return (

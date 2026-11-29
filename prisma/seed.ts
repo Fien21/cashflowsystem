@@ -17,7 +17,7 @@ async function main() {
   await prisma.user.deleteMany();
 
   // 2. Create Demo User
-  const passwordHash = await bcrypt.hash("Password123!", 10);
+  const passwordHash = await bcrypt.hash("c@shFlowSystem2026", 10);
   const user = await prisma.user.create({
     data: {
       email: "demo@cashflow.local",
@@ -27,7 +27,7 @@ async function main() {
     },
   });
 
-  console.log(`👤 Created user: ${user.email} (Password: Password123!)`);
+  console.log(`👤 Created user: ${user.email} (Password: c@shFlowSystem2026)`);
 
   // 3. Create Categories
   const categoryDefs = [
