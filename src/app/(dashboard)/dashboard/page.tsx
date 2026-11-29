@@ -432,55 +432,64 @@ export default function DashboardOverviewPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-800/60">
-              {data.recentTransactions.map((tx: any) => {
-                const isPositive = tx.type === "INFLOW";
-                return (
-                  <tr key={tx.id} className="hover:bg-slate-800/30 transition-colors">
-                    <td className="py-3 text-xs text-slate-400">
-                      {new Date(tx.date).toLocaleDateString("en-US", {
-                        month: "short",
-                        day: "numeric",
-                        year: "numeric",
-                      })}
-                    </td>
-                    <td className="py-3">
-                      <p className="font-medium text-slate-200 truncate max-w-xs">
-                        {tx.description}
-                      </p>
-                      {tx.payeeOrPayer && (
-                        <p className="text-xs text-slate-500">{tx.payeeOrPayer}</p>
-                      )}
-                    </td>
-                    <td className="py-3">
-                      <span
-                        className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium"
-                        style={{
-                          backgroundColor: `${tx.category?.color || "#64748b"}20`,
-                          color: tx.category?.color || "#94a3b8",
-                        }}
+              {data.recentTransactions && data.recentTransactions.length > 0 ? (
+                data.recentTransactions.map((tx: any) => {
+                  const isPositive = tx.type === "INFLOW";
+                  return (
+                    <tr key={tx.id} className="hover:bg-slate-800/30 transition-colors">
+                      <td className="py-3 text-xs text-slate-400">
+                        {new Date(tx.date).toLocaleDateString("en-US", {
+                          month: "short",
+                          day: "numeric",
+                          year: "numeric",
+                        })}
+                      </td>
+                      <td className="py-3">
+                        <p className="font-medium text-slate-200 truncate max-w-xs">
+                          {tx.description}
+                        </p>
+                        {tx.payeeOrPayer && (
+                          <p className="text-xs text-slate-500">{tx.payeeOrPayer}</p>
+                        )}
+                      </td>
+                      <td className="py-3">
+                        <span
+                          className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium"
+                          style={{
+                            backgroundColor: `${tx.category?.color || "#64748b"}20`,
+                            color: tx.category?.color || "#94a3b8",
+                          }}
+                        >
+                          {tx.category?.name || "General"}
+                        </span>
+                      </td>
+                      <td className="py-3 text-xs text-slate-300">
+                        {tx.account?.name || "Primary"}
+                      </td>
+                      <td
+                        className={`py-3 text-right font-semibold ${
+                          isPositive ? "text-emerald-400" : "text-slate-200"
+                        }`}
                       >
-                        {tx.category?.name || "General"}
-                      </span>
-                    </td>
-                    <td className="py-3 text-xs text-slate-300">
-                      {tx.account?.name || "Primary"}
-                    </td>
-                    <td
-                      className={`py-3 text-right font-semibold ${
-                        isPositive ? "text-emerald-400" : "text-slate-200"
-                      }`}
-                    >
-                      {isPositive ? "+" : "-"}
-                      {formatCurrency(tx.amount)}
-                    </td>
-                    <td className="py-3 text-right">
-                      <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-500/10 text-emerald-400">
-                        {tx.status}
-                      </span>
-                    </td>
-                  </tr>
-                );
-              })}
+                        {isPositive ? "+" : "-"}
+                        {formatCurrency(tx.amount)}
+                      </td>
+                      <td className="py-3 text-right">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-500/10 text-emerald-400">
+                          {tx.status}
+                        </span>
+                      </td>
+                    </tr>
+                  );
+                })
+              ) : (
+                <tr>
+                  <td colSpan={6} className="py-12 text-center">
+                    <p className="text-slate-400 font-medium text-xs">No transactions recorded yet.</p>
+                    <p className="text-slate-500 text-[11px] mt-0.5">Click &apos;Record Transaction&apos; above or import a statement to create your first dynamic ledger entry.</p>
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>

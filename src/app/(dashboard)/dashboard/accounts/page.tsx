@@ -171,9 +171,27 @@ export default function AccountsPage() {
         <div className="p-6 bg-rose-500/10 border border-rose-500/20 text-rose-400 rounded-2xl text-center text-sm">
           {error}
         </div>
+      ) : !Array.isArray(accounts) || accounts.length === 0 ? (
+        <div className="p-12 border border-dashed border-slate-800 rounded-2xl text-center bg-slate-900/40">
+          <Wallet className="w-10 h-10 text-slate-600 mx-auto mb-3" />
+          <h3 className="text-sm font-semibold text-slate-200">No financial accounts yet</h3>
+          <p className="text-xs text-slate-400 mt-1 max-w-sm mx-auto mb-5">
+            Add your bank checking, high-yield savings, credit card, or e-wallet account to begin dynamic tracking.
+          </p>
+          <button
+            onClick={() => {
+              setModalError(null);
+              setShowModal(true);
+            }}
+            className="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs rounded-lg transition-colors inline-flex items-center gap-2 cursor-pointer shadow-lg shadow-emerald-500/10"
+          >
+            <Plus className="w-4 h-4" />
+            <span>Create First Account</span>
+          </button>
+        </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {(Array.isArray(accounts) ? accounts : []).map((acc) => {
+          {accounts.map((acc) => {
             const isCredit = acc.type === "CREDIT_CARD";
             return (
               <div
