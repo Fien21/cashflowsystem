@@ -4,26 +4,29 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { signOut, useSession } from "next-auth/react";
 import {
-  LayoutDashboard,
-  ArrowLeftRight,
-  Landmark,
-  FileText,
-  PieChart,
-  TrendingUp,
-  History,
+  HandHeart,
+  Trophy,
+  Coins,
+  Package,
+  Sigma,
   LogOut,
   ShieldCheck,
 } from "lucide-react";
+import { FUNDS } from "@/lib/funds";
 
-const NAV_ITEMS = [
-  { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
-  { href: "/dashboard/transactions", label: "Ledger", icon: ArrowLeftRight },
-  { href: "/dashboard/accounts", label: "Accounts", icon: Landmark },
-  { href: "/dashboard/invoices-bills", label: "AR / AP", icon: FileText },
-  { href: "/dashboard/budgets", label: "Budgets", icon: PieChart },
-  { href: "/dashboard/forecast", label: "Forecast (30-90d)", icon: TrendingUp },
-  { href: "/dashboard/audit-logs", label: "Audit Trail", icon: History },
-];
+const FUND_ICONS = {
+  donation: HandHeart,
+  pickleball: Trophy,
+  collection: Coins,
+  others: Package,
+} as const;
+
+const navCls = (isActive: boolean) =>
+  `flex items-center space-x-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors border ${
+    isActive
+      ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20 font-semibold"
+      : "border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/60"
+  }`;
 
 export function Sidebar() {
   const pathname = usePathname();
@@ -46,29 +49,28 @@ export function Sidebar() {
         </div>
       </div>
 
-      {/* Navigation Links */}
+      {/* Navigation Links: 01-04 funds, then Overall Total */}
       <nav className="flex-1 p-4 space-y-1">
-        {NAV_ITEMS.map((item) => {
-          const Icon = item.icon;
-          const isActive =
-            pathname === item.href ||
-            (item.href !== "/dashboard" && pathname.startsWith(item.href));
-
+        {FUNDS.map((fund) => {
+          const href = `/dashboard/funds/${fund.slug}`;
+          const Icon = FUND_ICONS[fund.slug];
           return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`flex items-center space-x-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                isActive
-                  ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-semibold"
-                  : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/60"
-              }`}
-            >
+            <Link key={fund.slug} href={href} className={navCls(pathname.startsWith(href))}>
               <Icon className="w-4 h-4 shrink-0" />
-              <span>{item.label}</span>
+              <span>
+                <span className="font-mono text-xs text-slate-500 mr-1.5">{fund.code}</span>
+                {fund.label}
+              </span>
             </Link>
           );
         })}
+
+        <div className="pt-3 mt-3 border-t border-slate-800">
+          <Link href="/dashboard" className={navCls(pathname === "/dashboard")}>
+            <Sigma className="w-4 h-4 shrink-0" />
+            <span>Overall Total</span>
+          </Link>
+        </div>
       </nav>
 
       {/* User Footer & Logout */}
