@@ -1,6 +1,23 @@
 # cashflowsystem
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Cash flow management web application built with Next.js, Prisma, and PostgreSQL.
+
+## Database Setup (Prisma + PostgreSQL)
+
+1. Configure your database URL in `.env`:
+   ```env
+   DATABASE_URL="postgresql://<username>:<password>@localhost:5432/cashflowsystem?schema=public"
+   ```
+
+2. Push schema to your PostgreSQL database:
+   ```bash
+   npm run db:push
+   ```
+
+3. Open Prisma Studio to inspect and manage data visually:
+   ```bash
+   npm run db:studio
+   ```
 
 ## Getting Started
 
