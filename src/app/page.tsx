@@ -1,5 +1,12 @@
-import CashflowApp from "@/components/CashflowApp";
+import { auth } from "@/server/auth";
+import { redirect } from "next/navigation";
 
-export default function Home() {
-  return <CashflowApp />;
+export default async function HomePage() {
+  const session = await auth();
+
+  if (session?.user) {
+    redirect("/dashboard");
+  } else {
+    redirect("/login");
+  }
 }
