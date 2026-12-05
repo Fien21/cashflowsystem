@@ -29,8 +29,12 @@ async function main() {
 
   console.log(`👤 Created admin account: ${user.email} (Password: c@shFlowSystem2026)`);
 
-  // 3. Initialize Standard Category Taxonomy (Required for classifying user-created transactions)
+  // 3. Initialize Standard Category Taxonomy (including client's 4 core funds)
   const categoryDefs = [
+    { name: "Donation", type: "INCOME" as const, color: "#10b981", icon: "wallet" },
+    { name: "Pickleball", type: "INCOME" as const, color: "#06b6d4", icon: "wallet" },
+    { name: "Collection", type: "INCOME" as const, color: "#8b5cf6", icon: "wallet" },
+    { name: "Others", type: "INCOME" as const, color: "#f59e0b", icon: "wallet" },
     { name: "Client Invoices & Retainers", type: "INCOME" as const, color: "#10b981", icon: "badge-dollar-sign" },
     { name: "Consulting & Custom Engineering", type: "INCOME" as const, color: "#06b6d4", icon: "briefcase" },
     { name: "Treasury Yield & Interest", type: "INCOME" as const, color: "#8b5cf6", icon: "trending-up" },

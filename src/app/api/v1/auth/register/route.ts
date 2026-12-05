@@ -12,6 +12,10 @@ const registerSchema = z.object({
 });
 
 const DEFAULT_CATEGORIES = [
+  { name: "Donation", type: "INCOME" as const, color: "#10b981", icon: "wallet" },
+  { name: "Pickleball", type: "INCOME" as const, color: "#06b6d4", icon: "wallet" },
+  { name: "Collection", type: "INCOME" as const, color: "#8b5cf6", icon: "wallet" },
+  { name: "Others", type: "INCOME" as const, color: "#f59e0b", icon: "wallet" },
   { name: "Client Invoices & Sales", type: "INCOME" as const, color: "#10b981", icon: "badge-dollar-sign" },
   { name: "Consulting & Services", type: "INCOME" as const, color: "#06b6d4", icon: "briefcase" },
   { name: "Investment & Interest", type: "INCOME" as const, color: "#8b5cf6", icon: "trending-up" },
