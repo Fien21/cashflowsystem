@@ -1,0 +1,21 @@
+---
+source_file: "src/app/login/page.tsx"
+type: "code"
+community: "Dashboard UI Pages"
+location: "L1"
+tags:
+  - graphify/code
+  - graphify/EXTRACTED
+  - community/Dashboard_UI_Pages
+---
+
+# login/page.tsx
+
+## Connections
+- [[LoginPage()]] - `contains` [EXTRACTED]
+- [[lucide-react]] - `imports_from` [EXTRACTED]
+- [[next]] - `imports_from` [EXTRACTED]
+- [[next-auth]] - `imports_from` [EXTRACTED]
+- [[react]] - `imports_from` [EXTRACTED]
+
+#graphify/code #graphify/EXTRACTED #community/Dashboard_UI_Pages

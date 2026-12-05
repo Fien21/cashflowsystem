@@ -1,6 +1,0 @@
-D:\Website_Projects_History\cashflowsystem\README.md
-D:\Website_Projects_History\cashflowsystem\public\file.svg
-D:\Website_Projects_History\cashflowsystem\public\globe.svg
-D:\Website_Projects_History\cashflowsystem\public\next.svg
-D:\Website_Projects_History\cashflowsystem\public\vercel.svg
-D:\Website_Projects_History\cashflowsystem\public\window.svg
